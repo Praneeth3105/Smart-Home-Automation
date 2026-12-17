@@ -1,0 +1,5 @@
+# Local credentials. Never commit your actual Wi-Fi or Firebase password.
+/firmware/HomeLight_NodeMCU/secrets.h
+*.bin
+*.elf
+.vscode/

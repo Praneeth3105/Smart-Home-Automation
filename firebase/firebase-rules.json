@@ -1,0 +1,11 @@
+{
+  "rules": {
+    "smart_home": {
+      ".read": "auth != null && auth.uid === 'YOUR_USER_UID'",
+      ".write": "auth != null && auth.uid === 'YOUR_USER_UID' && newData.hasChildren(['room1', 'room2', 'room3', 'room4'])",
+      "$room": {
+        ".validate": "($room === 'room1' || $room === 'room2' || $room === 'room3' || $room === 'room4') && newData.isBoolean()"
+      }
+    }
+  }
+}

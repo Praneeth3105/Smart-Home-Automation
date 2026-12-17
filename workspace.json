@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-17T18:32:15.955Z",
+  "generatedAtEpochMs": 1797532335955,
+  "generator": {
+    "name": "Code Janitor",
+    "feature": "workspace-memory"
+  },
+  "handoffGuidance": [
+    "Read graphify-out/GRAPH_REPORT.md first for architecture and dependency questions.",
+    "Use workspace.json for machine-readable repo context before scanning broad parts of the repository.",
+    "Use graphify-out/WORKSPACE_MEMORY.md and workspacememory.md for human-readable handoff notes, recent changes, and Git-aware status."
+  ],
+  "workspace": {
+    "name": "Smart Home Automation",
+    "root": "d:\\Engineering Projects\\Smart Home Automation\\Smart Home Automation",
+    "activeFile": ".gitignore",
+    "refreshReason": "startup",
+    "outputFiles": {
+      "markdown": "graphify-out/WORKSPACE_MEMORY.md",
+      "markdownMirror": "workspacememory.md",
+      "structuredManifest": "workspace.json"
+    },
+    "suggestedStartingPoints": [
+      ".gitignore",
+      "README.md"
+    ],
+    "stats": {
+      "totalFiles": 12,
+      "topLevelAreas": [
+        {
+          "name": "[root]",
+          "count": 5
+        },
+        {
+          "name": "firmware",
+          "count": 4
+        },
+        {
+          "name": "firebase",
+          "count": 2
+        },
+        {
+          "name": "web",
+          "count": 1
+        }
+      ],
+      "primaryFileTypes": [
+        {
+          "name": ".json",
+          "count": 3
+        },
+        {
+          "name": ".md",
+          "count": 3
+        },
+        {
+          "name": ".h",
+          "count": 2
+        },
+        {
+          "name": ".ino",
+          "count": 2
+        },
+        {
+          "name": ".html",
+          "count": 1
+        },
+        {
+          "name": "[no extension]",
+          "count": 1
+        }
+      ],
+      "keyFiles": [
+        ".gitignore",
+        "README.md"
+      ],
+      "fileInventory": [
+        {
+          "path": ".gitignore",
+          "topLevelArea": "[root]",
+          "extension": "[no extension]",
+          "isKeyFile": true
+        },
+        {
+          "path": "CONNECTIONS.md",
+          "topLevelArea": "[root]",
+          "extension": ".md",
+          "isKeyFile": false
+        },
+        {
+          "path": "firebase/firebase-data.json",
+          "topLevelArea": "firebase",
+          "extension": ".json",
+          "isKeyFile": false
+        },
+        {
+          "path": "firebase/firebase-rules.json",
+          "topLevelArea": "firebase",
+          "extension": ".json",
+          "isKeyFile": false
+        },
+        {
+          "path": "firmware/HomeLight_NodeMCU/HomeLight_NodeMCU.ino",
+          "topLevelArea": "firmware",
+          "extension": ".ino",
+          "isKeyFile": false
+        },
+        {
+          "path": "firmware/HomeLight_NodeMCU/roots.h",
+          "topLevelArea": "firmware",
+          "extension": ".h",
+          "isKeyFile": false
+        },
+        {
+          "path": "firmware/HomeLight_NodeMCU/secrets.h",
+          "topLevelArea": "firmware",
+          "extension": ".h",
+          "isKeyFile": false
+        },
+        {
+          "path": "firmware/Relay_Test/Relay_Test.ino",
+          "topLevelArea": "firmware",
+          "extension": ".ino",
+          "isKeyFile": false
+        },
+        {
+          "path": "README.md",
+          "topLevelArea": "[root]",
+          "extension": ".md",
+          "isKeyFile": true
+        },
+        {
+          "path": "web/index.html",
+          "topLevelArea": "web",
+          "extension": ".html",
+          "isKeyFile": false
+        },
+        {
+          "path": "workspace.json",
+          "topLevelArea": "[root]",
+          "extension": ".json",
+          "isKeyFile": false
+        },
+        {
+          "path": "workspacememory.md",
+          "topLevelArea": "[root]",
+          "extension": ".md",
+          "isKeyFile": false
+        }
+      ]
+    }
+  },
+  "package": {
+    "available": false,
+    "error": "package.json was not found."
+  },
+  "currentStack": {
+    "lastActivityAt": "",
+    "trackedChangeCount": 0,
+    "trackedFileSnapshotCount": 0,
+    "changeTypeCounts": {
+      "save": 0,
+      "create": 0,
+      "delete": 0,
+      "rename": 0
+    }
+  },
+  "trackedSnapshots": [],
+  "recentChanges": [],
+  "hotFiles": [],
+  "git": {
+    "available": false,
+    "branch": "",
+    "headSummary": "",
+    "statusSummary": "",
+    "changedFileCount": 0,
+    "statusLines": [],
+    "error": "fatal: not a git repository (or any of the parent directories): .git"
+  },
+  "github": {
+    "available": false,
+    "summary": "Could not determine the GitHub repository from origin remote: fatal: not a git repository (or any of the parent directories): .git"
+  },
+  "graphify": {
+    "reportAvailable": false,
+    "graphAvailable": false,
+    "reportPath": "",
+    "graphPath": "",
+    "highlights": ""
+  },
+  "projectPlanner": null,
+  "agentNotes": [
+    "For recent repo changes, check recentChanges, trackedSnapshots, hotFiles, and git.",
+    "For architecture questions, combine graphify highlights with the Graphify report.",
+    "For machine-readable repo context, prefer this workspace.json manifest before broad repo scans."
+  ]
+}

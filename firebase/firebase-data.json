@@ -1,0 +1,8 @@
+{
+  "smart_home": {
+    "room1": false,
+    "room2": false,
+    "room3": false,
+    "room4": false
+  }
+}
