@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#152b2d">
+<title>HomeLight — Smart Home Control</title>
+<style>
+:root{--ink:#192f30;--muted:#647674;--paper:#f4f6f2;--white:#fff;--line:#e0e7e1;--green:#18735a;--green2:#d9f6e5;--amber:#ffd26e;--danger:#a73531;--shadow:0 12px 32px #2038310a;--radius:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #507cfe;outline-offset:3px}button{transition:background .18s,transform .18s,box-shadow .18s}button:not(:disabled):active{transform:scale(.98)}a{color:inherit}h1,h2,h3,p{margin:0}svg{display:block}
+.layout{min-height:100vh;display:grid;grid-template-columns:244px minmax(0,1fr)}.sidebar{background:#142d2e;color:#dbeae3;min-height:100vh;padding:30px 22px;display:flex;flex-direction:column;gap:35px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:11px}.brandmark{height:43px;width:43px;background:var(--amber);border-radius:13px;color:#20352e;display:grid;place-items:center;font-weight:900;font-size:25px}.brand strong{display:block;font-size:20px;letter-spacing:-.7px;color:white}.brand small{color:#a3beb5;font-size:11px}.nav{display:grid;gap:7px}.nav a{text-decoration:none;color:#aac6bd;padding:11px 12px;display:flex;gap:12px;align-items:center;border-radius:10px;font-weight:600}.nav a:hover,.nav a:focus{background:#294746;color:white}.nav a:first-child{background:#294746;color:#fff}.nav-icon{font-size:18px;width:23px;text-align:center;color:#ffcf70}.side-bottom{margin-top:auto;border-top:1px solid #36504b;padding-top:18px}.side-bottom small{display:block;color:#a3beb5}.side-bottom b{display:block;font-size:13px;margin-bottom:4px}.side-bottom p{font-size:12px;color:#a3beb5}
+.main{max-width:1440px;width:100%;margin:0 auto;padding:31px 40px 32px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}.eyebrow{font-size:12px;font-weight:750;color:#59716c;letter-spacing:.08em;text-transform:uppercase}.top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}.status{display:flex;align-items:center;gap:8px;padding:8px 12px;background:white;border:1px solid var(--line);border-radius:999px;font-weight:650;font-size:12px;white-space:nowrap}.dot{width:9px;height:9px;border-radius:50%;background:#b68321}.status.live .dot{background:#1a9b69;box-shadow:0 0 0 4px #bff0d9}.status.error .dot{background:#bf514a}.status.sync .dot{background:#5788e1}.btn{border:0;border-radius:11px;padding:11px 16px;font-weight:750;white-space:nowrap;display:inline-flex;justify-content:center;align-items:center;gap:8px}.btn-primary{background:#176549;color:white;box-shadow:0 4px 10px #17654920}.btn-primary:hover:not(:disabled){background:#0d5139}.btn-outline{background:#fff;color:var(--ink);border:1px solid #d9e3dd}.btn-outline:hover:not(:disabled){background:#eaf2ed}.btn-dark{background:#fff;color:#203937}.btn-dark:hover:not(:disabled){background:#e3f3e9}
+.hero{background:linear-gradient(112deg,#173936 0%,#23594b 100%);border-radius:24px;color:white;overflow:hidden;min-height:225px;display:grid;grid-template-columns:minmax(0,1fr) 230px;align-items:center;padding:31px 34px;position:relative;box-shadow:var(--shadow);gap:18px}.hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff16;border-radius:50%;right:-150px;bottom:-245px;pointer-events:none}.hero .eyebrow{color:#b2d4c2}.hero h1{font-size:clamp(28px,3vw,41px);line-height:1.15;letter-spacing:-1.5px;margin:8px 0 10px}.hero p{color:#d3e8db;max-width:470px;font-size:14px}.hero-buttons{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.hero .btn-outline{background:transparent;color:white;border-color:#7a9e8e}.hero .btn-outline:hover:not(:disabled){background:#ffffff16}.power-symbol{font-size:19px;line-height:1}.hero-meter{display:flex;justify-content:center;align-items:center;flex-direction:column;gap:10px;z-index:1}.ring{--progress:0deg;width:158px;height:158px;border-radius:50%;background:conic-gradient(#f9cf69 var(--progress),#ffffff22 var(--progress));padding:11px;display:grid;place-items:center}.ring-inner{width:100%;height:100%;border-radius:50%;background:#235447;display:flex;align-items:center;justify-content:center;flex-direction:column;border:1px solid #ffffff14}.ring-inner b{font-size:40px;line-height:1.1;font-weight:760;letter-spacing:-2px}.ring-inner small{color:#d5ebde;font-weight:600}.hero-meter>small{color:#d5ebde;font-size:12px}
+.notice{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;display:flex;gap:11px;align-items:flex-start;color:#586b65;font-size:13px}.notice b{color:var(--ink)}.notice[data-kind=error]{background:#fff4f2;border-color:#ebc9c3;color:#973b34}.notice[data-kind=success]{background:#ecfbf0;border-color:#d2eadd}.notice-mark{font-size:16px;line-height:1.3;color:#a3772e;font-weight:800}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;margin:29px 0 13px;gap:12px}.section-head h2{font-size:21px;letter-spacing:-.5px}.section-head p,.section-head>span{color:var(--muted);font-size:12px}.room-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.room-card{background:white;min-width:0;padding:16px;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);position:relative;overflow:hidden}.room-card.active{border-color:#acd6be;background:linear-gradient(180deg,#f6fff7,#fff 61%)}.card-head{display:flex;align-items:center;justify-content:space-between;gap:7px}.room-tag{font-size:11px;font-weight:730;color:#73857d;letter-spacing:.03em}.pill{font-size:10px;font-weight:800;letter-spacing:.05em;padding:5px 8px;border-radius:999px;background:#edf1ef;color:#657570}.active .pill{background:#d8f4e4;color:#116c49}.lamp-art{height:118px;display:grid;place-items:center;position:relative;margin:8px 0 4px;background:radial-gradient(ellipse,#eff3ef 0%,#fff0 72%);border-radius:15px}.active .lamp-art{background:radial-gradient(ellipse,#b9e6cc8a 0%,#fff0 74%)}.lamp{width:51px;padding:7px 8px;border-radius:15px;background:linear-gradient(115deg,#394543,#182724);border:1px solid #102321;box-shadow:6px 7px 13px #142d2e28;display:grid;gap:6px;transform:rotate(-4deg)}.lamp i{display:block;width:34px;height:27px;border:3px solid #0b1716;border-radius:50%;box-shadow:inset 0 2px 6px #0008}.lamp i.red{background:#5d292a}.lamp i.yellow{background:#63562e}.lamp i.green{background:#275044}.active .lamp i.red{background:radial-gradient(circle at 39% 35%,#ffcdba,#ff4a46 50%,#a71919);box-shadow:0 0 14px #ff5c4f99,inset 0 0 3px #fff}.active .lamp i.yellow{background:radial-gradient(circle at 39% 32%,#fff9bd,#f9d13a 52%,#e59a08);box-shadow:0 0 14px #f4cb4799,inset 0 0 3px #fff}.active .lamp i.green{background:radial-gradient(circle at 39% 35%,#d5ffd5,#4fea8b 50%,#0a9d4d);box-shadow:0 0 14px #2ee67599,inset 0 0 3px #fff}.room-card h3{font-size:17px;letter-spacing:-.3px;overflow-wrap:anywhere}.room-meta{font-size:12px;color:var(--muted);margin:2px 0 17px}.room-control{display:flex;align-items:center;justify-content:space-between;padding-top:13px;border-top:1px solid #e9eeea;gap:4px}.room-control span{font-weight:650;font-size:12px}.switch{flex:0 0 49px;width:49px;height:28px;border-radius:999px;border:0;background:#b4c0b9;padding:3px;display:flex;justify-content:flex-start;align-items:center}.switch[aria-checked=true]{background:#176d50;justify-content:flex-end}.switch i{display:block;width:22px;height:22px;background:white;border-radius:50%;box-shadow:0 2px 4px #0002;pointer-events:none}
+.bottom-grid{display:grid;grid-template-columns:1fr .76fr;gap:14px;margin-top:25px}.panel{border:1px solid var(--line);border-radius:var(--radius);background:white;padding:19px;box-shadow:var(--shadow);min-width:0}.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:10px}.panel-head h2{font-size:17px}.panel-head small{color:var(--muted)}.logs{display:grid;gap:0;list-style:none;margin:0;padding:0}.log{display:flex;align-items:flex-start;gap:10px;border-top:1px solid #edf1ee;padding:10px 0;font-size:12px}.log:first-child{border-top:0}.log-icon{border-radius:50%;width:25px;height:25px;display:grid;place-items:center;background:#eaf4ec;color:#276d50;flex:0 0 25px;font-weight:800}.log b{font-size:13px;display:block;overflow-wrap:anywhere}.log small{color:var(--muted);display:block}.log time{margin-left:auto;white-space:nowrap;color:var(--muted);font-size:11px}.connection-grid{display:grid;gap:0}.connection-grid div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #edf1ee;font-size:12px}.connection-grid div:last-child{border-bottom:0}.connection-grid span{color:var(--muted)}.connection-grid b{text-align:right;overflow-wrap:anywhere}.foot{color:#74847d;font-size:11px;margin-top:23px;text-align:center}
+dialog{border:0;border-radius:24px;padding:0;max-width:480px;width:calc(100% - 28px);color:var(--ink);box-shadow:0 24px 90px #0b261e44;max-height:90vh;overflow:auto}dialog::backdrop{background:#0d2728a8;backdrop-filter:blur(3px)}.dialog-content{padding:25px}.dialog-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:16px}.dialog-top h2{font-size:24px;letter-spacing:-.6px}.dialog-top p{font-size:13px;color:var(--muted);margin-top:5px}.close{background:#edf2ee;border:0;border-radius:50%;width:34px;height:34px;font-size:23px;color:#43574d;flex:0 0 34px;line-height:1}.fields{display:grid;gap:11px}.field{display:grid;gap:5px}.field label{font-weight:700;font-size:12px}.field input{width:100%;padding:11px 12px;border:1px solid #cddad2;border-radius:9px;color:var(--ink);background:#fafcfb;min-width:0}.field input:focus{border-color:#16754f}.hint{font-size:11px;color:var(--muted)}.form-error{color:var(--danger);font-size:12px;background:#fff0ee;padding:9px;border-radius:8px;display:none;overflow-wrap:anywhere}.dialog-actions{display:flex;gap:8px;margin-top:17px}.dialog-actions .btn-primary{flex:1}.dialog-note{font-size:11px;color:var(--muted);margin-top:12px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:1150px){.layout{grid-template-columns:190px minmax(0,1fr)}.sidebar{padding:25px 15px}.main{padding:26px}.room-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.room-card{padding:17px}.lamp-art{height:126px}}
+@media(max-width:760px){.layout{display:block}.sidebar{min-height:0;height:auto;position:static;padding:15px 18px;flex-direction:row;align-items:center;justify-content:space-between;gap:15px}.brandmark{height:37px;width:37px;font-size:22px}.brand strong{font-size:18px}.brand small{display:none}.nav{display:flex;gap:5px}.nav a{font-size:12px;padding:8px 9px}.nav a:first-child{background:#294746}.nav-icon,.side-bottom{display:none}.main{padding:19px 16px}.topbar{margin-bottom:17px;align-items:flex-start}.top-actions{gap:6px}.top-actions .btn{padding:8px 10px;font-size:12px}.status{padding:7px 9px;font-size:11px}.hero{padding:23px;grid-template-columns:minmax(0,1fr) 120px;min-height:200px;gap:10px}.ring{width:112px;height:112px;padding:8px}.ring-inner b{font-size:30px}.ring-inner small{font-size:10px}.hero-meter>small{text-align:center;font-size:10px}.hero p{font-size:13px}.hero-buttons .btn{padding:9px 11px;font-size:12px}.bottom-grid{grid-template-columns:1fr}.section-head{margin-top:22px}.room-card{padding:13px}.room-grid{gap:10px}.room-card h3{font-size:15px}.lamp-art{height:112px}.room-meta{font-size:11px}.panel{padding:15px}.section-head>span{display:none}}
+@media(max-width:390px){.nav a{padding:7px 5px;font-size:11px}.sidebar{padding:13px}.main{padding:14px 10px}.hero{padding:17px;grid-template-columns:minmax(0,1fr) 86px}.ring{width:86px;height:86px;padding:6px}.ring-inner b{font-size:25px}.ring-inner small{font-size:9px}.hero h1{font-size:26px}.hero-meter>small{font-size:9px}.topbar>.eyebrow{display:none}.topbar{justify-content:flex-end}.room-card{padding:11px}.room-control span{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Login and admin views use the existing HomeLight palette. */
+[hidden]{display:none!important}
+.login-view{min-height:100vh;display:grid;place-items:center;padding:28px;background:radial-gradient(circle at 18% 18%,#28564b 0,#142d2e 43%,#0f2425 100%)}
+.login-shell{width:min(100%,920px);display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,390px);align-items:center;gap:48px;padding:40px 0}
+.login-intro{color:#fff;padding:20px 4px}.login-intro .brand{margin-bottom:36px}.login-intro .brand small{color:#b6cdc1}.login-intro h1{font-size:clamp(35px,6vw,56px);line-height:1.06;letter-spacing:-1.8px;margin:0 0 18px}
+.login-intro p{font-size:16px;line-height:1.65;color:#c3dbd2;max-width:400px}.login-card{background:#fff;padding:32px;border-radius:24px;box-shadow:0 28px 70px #071c1c66}
+.login-card h2{font-size:28px;line-height:1.2;margin:0 0 8px;letter-spacing:-.6px}.login-card>p{color:var(--muted);font-size:14px;margin:0 0 25px}
+.login-card .field{margin:0 0 16px}.login-card .btn{display:flex;width:100%;justify-content:center;padding:13px 18px;margin-top:20px}
+.login-card .login-note{font-size:12px;margin:18px 0 0;color:var(--muted)}
+.login-error{background:#fff4f2;border:1px solid #ebc9c3;color:#973b34;border-radius:10px;padding:12px;font-size:13px;overflow-wrap:anywhere}
+.account-label{font-size:12px;color:var(--muted);max-width:260px;overflow-wrap:anywhere;text-align:right}.account-label strong{display:block;color:var(--ink);font-size:13px}
+.add-feedback{font-size:13px;margin-top:12px;padding:12px;border:1px solid #e0e7e1;border-radius:10px;background:#f4f6f2;overflow-wrap:anywhere}
+.add-feedback[data-kind="error"]{background:#fff4f2;border-color:#ebc9c3;color:#973b34}.add-feedback[data-kind="success"]{background:#ecfbf0;border-color:#c8eadd;color:#18735a}
+.dialog-note{line-height:1.55}
+@media(max-width:760px){.login-view{padding:22px 18px}.login-shell{grid-template-columns:minmax(0,1fr);gap:16px;padding:10px 0;max-width:480px}.login-intro{padding:0}.login-intro .brand{margin-bottom:18px}.login-intro h1{font-size:34px;letter-spacing:-1px}.login-intro p{font-size:14px;margin:0}.login-card{padding:24px}.account-label{max-width:160px}}
+
+</style>
+</head>
+<body>
+<section class="login-view" id="loginView" aria-labelledby="loginHeading">
+  <div class="login-shell">
+    <div class="login-intro">
+      <div class="brand"><div class="brandmark" aria-hidden="true">⌂</div><div><strong>HomeLight</strong><small>Smart home automation</small></div></div>
+      <h1>Your home.<br>Your control.</h1>
+      <p>Sign in to manage all four room groups through the HomeLight dashboard.</p>
+    </div>
+    <form class="login-card" id="loginForm">
+      <h2 id="loginHeading">Sign in</h2>
+      <p>Use your authorized HomeLight account.</p>
+      <div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" placeholder="you@gmail.com" autocomplete="username" required></div>
+      <div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" placeholder="Your app password" autocomplete="current-password" required></div>
+      <div id="loginError" class="login-error" role="alert" hidden></div>
+      <button id="loginButton" type="submit" class="btn btn-primary">Sign in</button>
+      <p class="login-note">Use the password created for this Firebase app, not your Google/Gmail account password. Contact your administrator for access.</p>
+    </form>
+  </div>
+</section>
+<div class="layout" id="dashboard" hidden>
+<aside class="sidebar">
+  <div class="brand"><div class="brandmark" aria-hidden="true">⌂</div><div><strong>HomeLight</strong><small>Smart home automation</small></div></div>
+  <nav class="nav" aria-label="Dashboard navigation"><a href="#overview"><span class="nav-icon">⌂</span>Overview</a><a href="#rooms"><span class="nav-icon">▦</span>Rooms</a><a href="#activity"><span class="nav-icon">◷</span>Activity</a></nav>
+  <div class="side-bottom"><b>NodeMCU ESP8266</b><small>4-channel relay</small><p>12 LEDs · 4 independent room groups</p></div>
+</aside>
+<main class="main" id="overview">
+  <header class="topbar"><div class="eyebrow">Lighting dashboard</div><div class="top-actions"><div id="status" class="status" role="status"><i class="dot"></i><span id="statusText">Not connected</span></div><div class="account-label"><strong id="accountRole"></strong><span id="accountEmail"></span></div><button id="addUserButton" type="button" class="btn btn-primary" hidden>Add User</button><button id="logoutButton" type="button" class="btn btn-outline">Log out</button></div></header>
+  <section class="hero" aria-labelledby="heroTitle">
+    <div><div class="eyebrow">Your home, your control</div><h1 id="heroTitle">Home lighting</h1><p>Switch individual rooms on or off, or control the entire home with one tap.</p><div class="hero-buttons"><button id="allOn" class="btn btn-dark"><span class="power-symbol" aria-hidden="true">⏻</span>All lights ON</button><button id="allOff" class="btn btn-outline"><span class="power-symbol" aria-hidden="true">⏻</span>All lights OFF</button></div></div>
+    <div class="hero-meter"><div class="ring" id="ring"><div class="ring-inner"><b id="count">0/4</b><small>Rooms ON</small></div></div><small id="ledCount">0 of 12 LEDs commanded ON</small></div>
+  </section>
+  <div class="notice" id="notice" role="status"><span class="notice-mark" aria-hidden="true">ⓘ</span><div><b id="noticeTitle">Connecting.</b> <span id="noticeText">Waiting for Firebase command synchronization.</span></div></div>
+  <section id="rooms" aria-labelledby="roomTitle">
+    <div class="section-head"><div><h2 id="roomTitle">Room controls</h2><p>Each switch controls the red, yellow and green LEDs in that room.</p></div><span>4 relay channels</span></div>
+    <div id="roomGrid" class="room-grid"></div>
+  </section>
+  <section class="bottom-grid" id="activity">
+    <div class="panel"><div class="panel-head"><h2>Recent activity</h2><small>This session</small></div><ul id="logs" class="logs"></ul></div>
+    <div class="panel"><div class="panel-head"><h2>Connection</h2><small>System details</small></div><div class="connection-grid"><div><span>Mode</span><b id="detailMode">Not connected</b></div><div><span>Database path</span><b>/smart_home</b></div><div><span>Last Firebase sync</span><b id="lastSync">Not connected</b></div><div><span>Hardware feedback</span><b>Not available</b></div></div></div>
+  </section>
+  <footer class="foot">Room states show commands, not physical relay feedback. NodeMCU firmware must be online to apply them.</footer>
+</main>
+</div>
+<dialog id="addUserDialog" aria-labelledby="addUserTitle">
+  <form id="addUserForm" class="dialog-content">
+    <div class="dialog-top"><div><h2 id="addUserTitle">Add authorized user</h2><p>Create a HomeLight login and grant appliance control.</p></div><button class="close" id="closeAdd" type="button" aria-label="Close">×</button></div>
+    <div class="fields">
+      <div class="field"><label for="newEmail">Email address</label><input id="newEmail" type="email" placeholder="member@gmail.com" autocomplete="off" required></div>
+      <div class="field"><label for="newPassword">New app password</label><input id="newPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"><span class="hint">Choose a new password for HomeLight, not the user's Gmail password.</span></div>
+    </div>
+    <div id="addFeedback" class="add-feedback" role="status" hidden></div>
+    <div class="dialog-actions"><button id="cancelAdd" class="btn btn-outline" type="button">Close</button><button id="retryGrant" class="btn btn-primary" type="button" hidden>Retry access grant</button><button id="createUserButton" class="btn btn-primary" type="submit">Create user</button></div>
+    <p class="dialog-note">Only the configured administrator can grant control access. New account passwords are sent to Firebase Authentication, never stored in Realtime Database.</p>
+  </form>
+</dialog>
+
+<script>
+'use strict';
+
+// ONE-TIME DEPLOYMENT CONFIGURATION (Firebase Web API key is a client configuration identifier).
+// Never put an administrator password, Wi-Fi password, service account JSON, or database secret in this file.
+const FIREBASE_CONFIG = Object.freeze({
+  apiKey: "AIzaSyA-EYj9vRPOJEgNWuAXCRIdnJVnIJajKWk",
+  databaseURL: "https://smart-home-f2754-default-rtdb.firebaseio.com",
+  adminUid: "vJEchTc7khSpocg6ytconrX7SoD2"
+});
+
+// The existing NodeMCU code reads these exact Boolean keys.
+// No Firebase SDK or additional JavaScript dependencies are necessary.
+const ROOMS = [
+  {key:'room1',name:'Living room',pin:'D1',relay:1},
+  {key:'room2',name:'Bedroom',pin:'D2',relay:2},
+  {key:'room3',name:'Kitchen',pin:'D5',relay:3},
+  {key:'room4',name:'Bathroom',pin:'D6',relay:4}
+];
+const emptyStates = () => Object.fromEntries(ROOMS.map(room => [room.key,false]));
+const $ = id => document.getElementById(id);
+const dialog = $('addUserDialog');
+let states = emptyStates();
+let session = null, connected = false, busy = false, polling = false, revision = 0;
+let lastSynced = null, activity = [], adding = false, pendingGrant = null;
+
+for (const room of ROOMS) {
+  const card = document.createElement('article');
+  card.className = 'room-card';
+  card.id = 'card-' + room.key;
+  card.innerHTML = '<div class="card-head"><span class="room-tag">Relay '+room.relay+' · '+room.pin+'</span><span class="pill" id="pill-'+room.key+'">OFF</span></div>'+
+    '<div class="lamp-art" aria-hidden="true"><div class="lamp"><i class="red"></i><i class="yellow"></i><i class="green"></i></div></div>'+
+    '<h3>'+room.name+'</h3><p class="room-meta">Red · yellow · green</p>'+
+    '<div class="room-control"><span id="label-'+room.key+'">Lights OFF</span><button class="switch" type="button" id="switch-'+room.key+'" role="switch" aria-label="'+room.name+' lights" aria-checked="false"><i></i></button></div>';
+  $('roomGrid').appendChild(card);
+  $('switch-'+room.key).addEventListener('click',() => writeRooms({[room.key]:!states[room.key]}, room.name));
+}
+function nowTime(date = new Date()) { return date.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'}); }
+function log(title, subtitle) {
+  activity.unshift({title,subtitle,time:nowTime()});
+  activity = activity.slice(0,4);
+  $('logs').replaceChildren();
+  for (const entry of activity) {
+    const li = document.createElement('li'); li.className='log';
+    const icon = document.createElement('span'); icon.className='log-icon'; icon.textContent='↗'; icon.setAttribute('aria-hidden','true');
+    const body = document.createElement('div'), name=document.createElement('b'), sub=document.createElement('small'), time=document.createElement('time');
+    name.textContent=entry.title; sub.textContent=entry.subtitle; time.textContent=entry.time;
+    body.append(name,sub); li.append(icon,body,time); $('logs').append(li);
+  }
+}
+function notice(title,text,kind='') {
+  $('noticeTitle').textContent=title; $('noticeText').textContent=text; $('notice').dataset.kind=kind;
+}
+function isAdmin(s=session) { return Boolean(s && s.uid === FIREBASE_CONFIG.adminUid); }
+function updateUI() {
+  $('loginView').hidden=Boolean(session);
+  $('dashboard').hidden=!session;
+  const count=ROOMS.filter(r=>states[r.key]===true).length;
+  $('count').textContent=count+'/4';
+  $('ledCount').textContent=(count*3)+' of 12 LEDs commanded ON';
+  $('ring').style.setProperty('--progress',count*90+'deg');
+  const blocked=!session||!connected||busy;
+  for(const r of ROOMS){
+    const on=states[r.key]===true;
+    $('card-'+r.key).classList.toggle('active',on);
+    $('pill-'+r.key).textContent=on?'ON':'OFF';
+    $('label-'+r.key).textContent=on?'Lights ON':'Lights OFF';
+    const sw=$('switch-'+r.key);
+    sw.setAttribute('aria-checked',String(on));
+    sw.disabled=blocked;
+  }
+  for(const id of ['allOn','allOff']) $(id).disabled=blocked;
+  $('status').className='status'+(connected?' live':' error');
+  $('statusText').textContent=connected?'Firebase connected':'Firebase unavailable';
+  $('detailMode').textContent=connected?'Live Firebase control':'Live · unavailable';
+  $('lastSync').textContent=lastSynced?nowTime(lastSynced):'Not connected';
+  $('accountEmail').textContent=session?session.email:'';
+  $('accountRole').textContent=session?(isAdmin()?'Administrator':'Member'):'';
+  $('addUserButton').hidden=!isAdmin();
+  $('addUserButton').disabled=!isAdmin()||!connected||adding;
+  $('logoutButton').disabled=busy||adding;
+}
+function validateDbUrl(raw) {
+  const url=new URL(raw.trim());
+  if(url.protocol!=='https:'||url.username||url.password||url.port||url.search||url.hash||
+    (url.pathname!=='/'&&url.pathname!=='')||!/(^|\.)(firebaseio\.com|firebasedatabase\.app)$/i.test(url.hostname)||
+    url.hostname==='firebaseio.com'||url.hostname==='firebasedatabase.app'){
+    throw new Error('HomeLight configuration is invalid. Contact your administrator.');
+  }
+  return url.origin;
+}
+function configuration() {
+  const {apiKey,databaseURL,adminUid}=FIREBASE_CONFIG;
+  if(!apiKey || apiKey.includes('YOUR_') || databaseURL.includes('YOUR_') ||
+     !adminUid || adminUid.includes('YOUR_')){
+    throw new Error('HomeLight is not configured yet. Contact your administrator.');
+  }
+  return {apiKey,dbUrl:validateDbUrl(databaseURL)};
+}
+// Only Firebase and Google HTTPS endpoints receive credentials or tokens.
+async function request(url, options={}) {
+  const controller = new AbortController();
+  const timer=setTimeout(()=>controller.abort(),10000);
+  try{
+    const res=await fetch(url,{...options,signal:controller.signal,cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});
+    const data=await res.json().catch(()=>null);
+    if(!res.ok){
+      const err=new Error(typeof data?.error==='string'?data.error:data?.error?.message||'HTTP '+res.status);
+      err.status=res.status; throw err;
+    }
+    return data;
+  }catch(err){
+    if(err.name==='AbortError')throw new Error('Request timed out. Check internet connection.');
+    if(err instanceof TypeError)throw new Error('Could not reach Firebase. Check internet and project URL.');
+    throw err;
+  }finally{clearTimeout(timer);}
+}
+async function signIn(config) {
+  const data=await request('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+encodeURIComponent(config.apiKey),{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({email:config.email,password:config.password,returnSecureToken:true})
+  });
+  if(!data?.idToken||!data?.refreshToken||!data?.localId)throw new Error('Firebase did not return a valid login session.');
+  return {dbUrl:config.dbUrl,apiKey:config.apiKey,uid:data.localId,email:data.email||config.email,token:data.idToken,refreshToken:data.refreshToken,expiresAt:Date.now()+Number(data.expiresIn||3600)*1000,refreshPromise:null};
+}
+async function getToken(s, force=false){
+  if(!force && s.token && Date.now()<s.expiresAt-60000)return s.token;
+  if(!s.refreshPromise){
+    s.refreshPromise=(async()=>{
+      const data=await request('https://securetoken.googleapis.com/v1/token?key='+encodeURIComponent(s.apiKey),{
+        method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
+        body:new URLSearchParams({grant_type:'refresh_token',refresh_token:s.refreshToken})
+      });
+      if(!data?.id_token||!data?.refresh_token||(data.user_id&&data.user_id!==s.uid))throw new Error('Login expired. Log out and sign in again.');
+      s.token=data.id_token; s.refreshToken=data.refresh_token;
+      s.expiresAt=Date.now()+Number(data.expires_in||3600)*1000;
+      return s.token;
+    })().finally(()=>{s.refreshPromise=null;});
+  }
+  return s.refreshPromise;
+}
+async function rawDbRequest(s,path,method='GET',body){
+  const call=async(force=false)=>{
+    const token=await getToken(s,force);
+    const url=s.dbUrl+path+'.json?auth='+encodeURIComponent(token);
+    const options={method};
+    if(body!==undefined){options.headers={'Content-Type':'application/json'};options.body=JSON.stringify(body);}
+    return request(url,options);
+  };
+  try{return await call();}
+  catch(err){if(err.status===401)return call(true);throw err;}
+}
+function dbRequest(s,path='',method='GET',body){
+  return rawDbRequest(s,'/smart_home'+path,method,body);
+}
+function parseRooms(data){
+  if(!data || typeof data!=='object' || Array.isArray(data) ||
+    ROOMS.some(r=>typeof data[r.key]!=='boolean'))throw new Error('Create room1, room2, room3 and room4 as Boolean values under /smart_home.');
+  return Object.fromEntries(ROOMS.map(r=>[r.key,data[r.key]]));
+}
+function connectionMessage(err){
+  let msg=String(err.message||err);
+  if(/INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD|EMAIL_NOT_FOUND/i.test(msg))return 'Email or password is incorrect.';
+  if(/OPERATION_NOT_ALLOWED|PASSWORD_LOGIN_DISABLED/i.test(msg))return 'Email/password authentication is unavailable. Contact your administrator.';
+  if(/API_KEY|API key/i.test(msg))return 'HomeLight configuration error. Contact your administrator.';
+  if(/PERMISSION_DENIED|Permission denied|Unauthorized/i.test(msg)||err.status===401||err.status===403)return 'This account is not authorized for HomeLight, or its session has expired. Contact your administrator.';
+  if(/EMAIL_EXISTS/i.test(msg))return 'That email already has a Firebase account. The administrator can authorize its UID in the Firebase console.';
+  if(/WEAK_PASSWORD|PASSWORD_DOES_NOT_MEET_REQUIREMENTS/i.test(msg))return 'Choose a stronger app password that meets the Firebase password policy.';
+  return msg;
+}
+function showLoginError(message){
+  $('loginError').textContent=message;
+  $('loginError').hidden=!message;
+}
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if($('loginButton').disabled || session)return;
+  showLoginError('');
+  const controls=['loginButton','loginEmail','loginPassword'];
+  controls.forEach(id=>$(id).disabled=true);
+  $('loginButton').textContent='Signing in…';
+  try{
+    const cfg={...configuration(),email:$('loginEmail').value.trim(),password:$('loginPassword').value};
+    const candidate=await signIn(cfg);
+    // The rules on /smart_home are the authority. An authenticated but unapproved UID cannot enter.
+    const data=parseRooms(await dbRequest(candidate));
+    session=candidate; states=data; connected=true; lastSynced=new Date(); revision++;
+    activity=[]; log('Signed in','Authorized command states synchronized');
+    notice('Live control is ready.','Commands are written to Firebase. Hardware status is not independently verified.','success');
+    updateUI();
+  }catch(err){
+    session=null; connected=false; states=emptyStates();
+    showLoginError(connectionMessage(err));updateUI();
+  }finally{
+    $('loginPassword').value='';
+    controls.forEach(id=>$(id).disabled=false);
+    $('loginButton').textContent='Sign in';
+  }
+});
+$('logoutButton').addEventListener('click',()=>{
+  if(busy||adding)return;
+  if(dialog.open)dialog.close();
+  session=null;connected=false;revision++;lastSynced=null;states=emptyStates();
+  activity=[];$('logs').replaceChildren(); pendingGrant=null;
+  $('loginEmail').value='';$('loginPassword').value='';$('newPassword').value='';
+  showLoginError('');updateUI();$('loginEmail').focus();
+  // Log out is not a relay command. Current database commands remain unchanged.
+});
+
+function showAdd(message,kind=''){
+  $('addFeedback').textContent=message;
+  $('addFeedback').dataset.kind=kind;
+  $('addFeedback').hidden=!message;
+}
+function updateAddControls(){
+  const hold=Boolean(pendingGrant);
+  $('createUserButton').hidden=hold;
+  $('retryGrant').hidden=!hold;
+  for(const id of ['newEmail','newPassword','createUserButton'])$(id).disabled=adding||hold;
+  $('retryGrant').disabled=adding;
+  $('closeAdd').disabled=adding;
+  $('cancelAdd').disabled=adding;
+  updateUI();
+}
+$('addUserButton').addEventListener('click',()=>{
+  if(!isAdmin()||!connected||adding)return;
+  $('newPassword').value='';
+  if(pendingGrant){
+    showAdd('The account exists, but its control access was not confirmed. Retry the access grant for UID '+pendingGrant.uid+'.','error');
+  }else{
+    $('newEmail').value='';showAdd('');
+  }
+  updateAddControls();dialog.showModal();
+});
+for(const id of ['closeAdd','cancelAdd'])$(id).addEventListener('click',()=>{
+  if(!adding){$('newPassword').value='';dialog.close();}
+});
+dialog.addEventListener('cancel',e=>{if(adding)e.preventDefault();else $('newPassword').value='';});
+
+// REST sign-up returns a separate account token; it never replaces the administrator session.
+// Firebase web signup is not a privileged admin API. Access is enforced by the UID allowlist rule.
+async function createAuthUser(s,email,password){
+  const result=await request('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+encodeURIComponent(s.apiKey),{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({email,password,returnSecureToken:true})
+  });
+  if(typeof result?.localId!=='string'||!result.localId||/[.#$\[\]\/]/.test(result.localId)){
+    throw new Error('Account creation response did not include a valid UID. Check Firebase Authentication.');
+  }
+  return result.localId;
+}
+async function grantPending(s){
+  if(!isAdmin(s)||session!==s||!pendingGrant)throw new Error('Administrator sign-in is required.');
+  const grant=pendingGrant;
+  // Always use the administrator's authenticated token, never the new user's token.
+  await rawDbRequest(s,'/home_users/'+encodeURIComponent(grant.uid),'PUT',true);
+  if(session!==s)return;
+  pendingGrant=null; $('newEmail').value='';
+  showAdd('User created and authorized. They can now sign in using their email and app password.','success');
+  log('New user authorized','Appliance access granted by administrator');
+}
+$('addUserForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(adding||pendingGrant||!isAdmin()||!connected)return;
+  const s=session, email=$('newEmail').value.trim(), password=$('newPassword').value;
+  if(password.length<8){showAdd('Use at least 8 characters for the new app password.','error');return;}
+  adding=true;showAdd('Creating account…');updateAddControls();
+  try{
+    const uid=await createAuthUser(s,email,password);
+    if(session!==s)return;
+    pendingGrant={uid};
+    await grantPending(s);
+  }catch(err){
+    if(pendingGrant){
+      showAdd('Authentication account created, but appliance access is not confirmed. Retry access grant. UID: '+pendingGrant.uid+'. '+connectionMessage(err),'error');
+    }else{
+      showAdd(connectionMessage(err),'error');
+    }
+  }finally{
+    $('newPassword').value='';adding=false;updateAddControls();
+  }
+});
+$('retryGrant').addEventListener('click',async ()=>{
+  if(adding||!pendingGrant||!isAdmin()||!connected)return;
+  const s=session;adding=true;updateAddControls();
+  try{await grantPending(s);}
+  catch(err){showAdd('Access not confirmed. Retry or authorize UID '+pendingGrant.uid+' in Firebase. '+connectionMessage(err),'error');}
+  finally{adding=false;updateAddControls();}
+});
+async function pollFirebase(){
+  if(!session||polling||busy||adding)return;
+  const s=session, rev=revision;
+  polling=true;
+  try{
+    const data=parseRooms(await dbRequest(s));
+    if(session!==s||rev!==revision||busy||adding)return;
+    const changed=ROOMS.filter(room=>data[room.key]!==states[room.key]);
+    if(changed.length)log('Firebase states synchronized',changed.map(room=>room.name).join(', '));
+    if(!connected)notice('Firebase reconnected.','Commands have been synchronized.','success');
+    connected=true;states=data;lastSynced=new Date();updateUI();
+  }catch(err){
+    if(session!==s||rev!==revision||busy||adding)return;
+    if(err.status===401||err.status===403){
+      session=null; connected=false; revision++; lastSynced=null; states=emptyStates();
+      pendingGrant=null; if(dialog.open)dialog.close(); $('newPassword').value='';
+      showLoginError(connectionMessage(err));updateUI();return;
+    }
+    connected=false;notice('Firebase unavailable.',connectionMessage(err)+' Controls are disabled until synchronization recovers.','error');updateUI();
+  }finally{polling=false;}
+}
+async function writeRooms(changes,label){
+  if(busy||!session||!connected)return;
+  const desired=Object.values(changes)[0];
+  const s=session;
+  busy=true;revision++;updateUI();
+  try{
+    const keys=Object.keys(changes);
+    // A single-room PUT changes only that key; one bulk PATCH updates all four atomically.
+    if(keys.length===1)await dbRequest(s,'/'+keys[0],'PUT',changes[keys[0]]);
+    else await dbRequest(s,'','PATCH',changes);
+    if(session!==s)return;
+    Object.assign(states,changes);lastSynced=new Date();
+    log(label+' '+(desired?'ON':'OFF'),'Command saved to Firebase');
+    notice('Command saved.',label+' '+(desired?'ON':'OFF')+' was accepted by Firebase.','success');
+  }catch(err){
+    if(session!==s)return;
+    connected=false;
+    notice('Command not confirmed.',connectionMessage(err)+' The dashboard will check Firebase again.','error');
+    log('Command not confirmed',label+' · checking Firebase');
+  }finally{
+    if(session===s){busy=false;updateUI();void pollFirebase();}
+  }
+}
+$('allOn').addEventListener('click',()=>writeRooms(Object.fromEntries(ROOMS.map(r=>[r.key,true])),'All rooms'));
+$('allOff').addEventListener('click',()=>writeRooms(emptyStates(),'All rooms'));
+setInterval(pollFirebase,2000);
+window.addEventListener('online',()=>void pollFirebase());
+window.addEventListener('offline',()=>{
+  if(session){revision++;connected=false;notice('Internet disconnected.','Controls are disabled until Firebase reconnects.','error');updateUI();}
+});
+updateUI();
+</script>
+</body>
+</html>
