@@ -1,10 +1,25 @@
 {
   "rules": {
+    ".read": false,
+    ".write": false,
     "smart_home": {
-      ".read": "auth != null && auth.uid === 'YOUR_USER_UID'",
-      ".write": "auth != null && auth.uid === 'YOUR_USER_UID' && newData.hasChildren(['room1', 'room2', 'room3', 'room4'])",
+      ".read": "auth != null && ((auth != null && (auth.token.email === 'admin@gmail.com' || auth.token.email === 'muvvalapraneeth@gmail.com') && root.child('home_admins').child(auth.uid).val() === auth.token.email) || auth.uid === 'pgplbKtMfEOAnvAaDTVCPu5DT4G2' || root.child('home_users').child(auth.uid).val() === true)",
+      ".write": "auth != null && ((auth != null && (auth.token.email === 'admin@gmail.com' || auth.token.email === 'muvvalapraneeth@gmail.com') && root.child('home_admins').child(auth.uid).val() === auth.token.email) || auth.uid === 'pgplbKtMfEOAnvAaDTVCPu5DT4G2' || root.child('home_users').child(auth.uid).val() === true) && newData.hasChildren(['room1','room2','room3','room4'])",
       "$room": {
         ".validate": "($room === 'room1' || $room === 'room2' || $room === 'room3' || $room === 'room4') && newData.isBoolean()"
+      }
+    },
+    "home_admins": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": false
+      }
+    },
+    "home_users": {
+      "$uid": {
+        ".read": "(auth != null && (auth.token.email === 'admin@gmail.com' || auth.token.email === 'muvvalapraneeth@gmail.com') && root.child('home_admins').child(auth.uid).val() === auth.token.email) || (auth != null && auth.uid === $uid)",
+        ".write": "(auth != null && (auth.token.email === 'admin@gmail.com' || auth.token.email === 'muvvalapraneeth@gmail.com') && root.child('home_admins').child(auth.uid).val() === auth.token.email)",
+        ".validate": "newData.isBoolean()"
       }
     }
   }
